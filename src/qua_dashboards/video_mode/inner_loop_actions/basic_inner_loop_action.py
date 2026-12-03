@@ -118,6 +118,12 @@ class BasicInnerLoopAction(InnerLoopAction):
             result.extend([I, Q])
         qua.align()
 
+        if self.selected_readout_channels:
+            readout_ns = max(
+                self._pulse_for(ch).length for ch in self.selected_readout_channels
+            )
+            self.voltage_sequence.track_sticky_duration(readout_ns)
+
         return result
 
     def initial_action(self):
